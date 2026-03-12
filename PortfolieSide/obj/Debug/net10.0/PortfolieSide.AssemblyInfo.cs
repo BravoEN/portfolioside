@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PortfolieSide")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e5d5b9568bf173cdc9759a54cbe2f6ee826352a1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a18dcd9f5e71e21780db2fd869f321827b6d33f5")]
 [assembly: System.Reflection.AssemblyProductAttribute("PortfolieSide")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PortfolieSide")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
