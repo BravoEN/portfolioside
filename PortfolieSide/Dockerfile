@@ -1,5 +1,13 @@
 # See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
+# build React frontend using Node
+FROM node:20 AS node-build
+WORKDIR /src/frontend
+COPY frontend/package*.json ./
+RUN npm install
+COPY frontend/ ./
+RUN npm run build
+
 # This stage is used when running from VS in fast mode (Default for Debug configuration)
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 USER $APP_UID
@@ -15,6 +23,8 @@ WORKDIR /src
 COPY ["PortfolieSide/PortfolieSide.csproj", "PortfolieSide/"]
 RUN dotnet restore "./PortfolieSide/PortfolieSide.csproj"
 COPY . .
+# bring the React build into wwwroot so it gets published
+COPY --from=node-build /src/frontend/dist /src/PortfolieSide/wwwroot
 WORKDIR "/src/PortfolieSide"
 RUN dotnet build "./PortfolieSide.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
